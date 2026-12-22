@@ -1,0 +1,393 @@
+{
+ "version": 1,
+ "author": "drone-car",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "mode",
+   "top": -120,
+   "left": -180,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "armed",
+   "top": -120,
+   "left": -90,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-analog-joystick",
+   "id": "joy",
+   "top": -170,
+   "left": 10,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoFR",
+   "top": -100,
+   "left": 260,
+   "attrs": {
+    "horn": "single"
+   }
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoRR",
+   "top": -10,
+   "left": 260,
+   "attrs": {
+    "horn": "single"
+   }
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoFL",
+   "top": 80,
+   "left": 260,
+   "attrs": {
+    "horn": "single"
+   }
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoRL",
+   "top": 170,
+   "left": 260,
+   "attrs": {
+    "horn": "single"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led25",
+   "top": 300,
+   "left": -200,
+   "attrs": {
+    "color": "green",
+    "label": "FR fwd"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led26",
+   "top": 300,
+   "left": -150,
+   "attrs": {
+    "color": "red",
+    "label": "FR rev"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led27",
+   "top": 300,
+   "left": -100,
+   "attrs": {
+    "color": "green",
+    "label": "RR fwd"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led14",
+   "top": 300,
+   "left": -50,
+   "attrs": {
+    "color": "red",
+    "label": "RR rev"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led32",
+   "top": 300,
+   "left": 0,
+   "attrs": {
+    "color": "green",
+    "label": "FL fwd"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led33",
+   "top": 300,
+   "left": 50,
+   "attrs": {
+    "color": "red",
+    "label": "FL rev"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led18",
+   "top": 300,
+   "left": 100,
+   "attrs": {
+    "color": "green",
+    "label": "RL fwd"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "led19",
+   "top": 300,
+   "left": 150,
+   "attrs": {
+    "color": "red",
+    "label": "RL rev"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "mode:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "mode:3",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "mode:2",
+   "esp:34",
+   "green",
+   []
+  ],
+  [
+   "armed:1",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "armed:3",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "armed:2",
+   "esp:35",
+   "orange",
+   []
+  ],
+  [
+   "joy:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "joy:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "joy:VERT",
+   "esp:VP",
+   "purple",
+   []
+  ],
+  [
+   "joy:HORZ",
+   "esp:VN",
+   "purple",
+   []
+  ],
+  [
+   "servoFR:PWM",
+   "esp:4",
+   "orange",
+   []
+  ],
+  [
+   "servoFR:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoFR:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "servoRR:PWM",
+   "esp:5",
+   "orange",
+   []
+  ],
+  [
+   "servoRR:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoRR:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "servoFL:PWM",
+   "esp:13",
+   "orange",
+   []
+  ],
+  [
+   "servoFL:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoFL:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "servoRL:PWM",
+   "esp:23",
+   "orange",
+   []
+  ],
+  [
+   "servoRL:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoRL:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "led25:A",
+   "esp:25",
+   "green",
+   []
+  ],
+  [
+   "led25:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led26:A",
+   "esp:26",
+   "red",
+   []
+  ],
+  [
+   "led26:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led27:A",
+   "esp:27",
+   "green",
+   []
+  ],
+  [
+   "led27:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led14:A",
+   "esp:14",
+   "red",
+   []
+  ],
+  [
+   "led14:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led32:A",
+   "esp:32",
+   "green",
+   []
+  ],
+  [
+   "led32:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led33:A",
+   "esp:33",
+   "red",
+   []
+  ],
+  [
+   "led33:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led18:A",
+   "esp:18",
+   "green",
+   []
+  ],
+  [
+   "led18:C",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "led19:A",
+   "esp:19",
+   "red",
+   []
+  ],
+  [
+   "led19:C",
+   "esp:GND.1",
+   "black",
+   []
+  ]
+ ]
+}
